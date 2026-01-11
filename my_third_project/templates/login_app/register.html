@@ -1,0 +1,15 @@
+{% extends "login_app/base.html" %} {% load static %} {% block body_block %}
+
+<h2>Register</h2>
+
+{% if registered %}
+<div class="alert alert-success">Congratulation Registration Successful</div>
+{% else %}
+
+<form method="POST" enctype="multipart/form-data">
+  {% csrf_token %} {{ user_form.as_p }} {{ user_info_form.as_p }}
+
+  <input type="submit" value="Register" class="btn btn-primary" />
+</form>
+
+{% endif %} {% endblock %}
